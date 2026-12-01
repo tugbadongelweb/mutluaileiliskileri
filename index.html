@@ -35,6 +35,7 @@
   // Dönüşüm takibi. Önemli etkinlikler (GA4'te işaretli): generate_lead, booking_paid, contact_email.
   // Kişisel veri (ad, e-posta, telefon) gönderilmez.
   window.trackEvent = function (name, params) {
+    if (params && params.session_type === 'test') return; // 1 TL ödeme testi dönüşümlere sayılmaz
     try { gtag('event', name, params || {}); } catch (e) {}
   };
   document.addEventListener('click', function (e) {
@@ -7700,6 +7701,21 @@ class Component extends DCLogic {
 
   WORK_HOURS = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 
+  // Gizli 1 TL ödeme testi: /iletisim?odemetesti=<anahtar> ile açılır; anahtar sunucuda doğrulanır.
+  testBookingKey() {
+    if (typeof window === 'undefined') return '';
+    try {
+      const k = new URLSearchParams(window.location.search).get('odemetesti');
+      if (k) sessionStorage.setItem('odemetesti', k);
+      return sessionStorage.getItem('odemetesti') || '';
+    } catch (e) { return ''; }
+  }
+  bookingTypes() {
+    return this.testBookingKey()
+      ? this.BOOKING_TYPES.concat([{ key: 'test', label: 'Ödeme Testi (1 TL)', minutes: 60, cells: 1, note: 'yalnızca test için' }])
+      : this.BOOKING_TYPES;
+  }
+
   BOOKING_TYPES = [
     { key: 'bireysel', label: 'Bireysel Danışmanlık', minutes: 60, cells: 1 },
     { key: 'bireysel_paket', label: 'Bireysel Danışmanlık — Aylık Paket', minutes: 60, cells: 1, note: '4 seanslık paket, haftada 1 · bu randevuyla ilk seans planlanır' },
@@ -7930,7 +7946,7 @@ class Component extends DCLogic {
       const res = await fetch('/api/randevu', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ date: st.bDate, time: st.bTime, sessionType: st.bType, name: st.bName, email: st.bEmail, phone: st.bPhone, kvkkOnay: st.bKvkk, onamOnay: st.bOnam })
+        body: JSON.stringify({ testKey: st.bType === 'test' ? this.testBookingKey() : undefined, date: st.bDate, time: st.bTime, sessionType: st.bType, name: st.bName, email: st.bEmail, phone: st.bPhone, kvkkOnay: st.bKvkk, onamOnay: st.bOnam })
       });
       const data = await res.json();
       if (!data.ok) {
@@ -8163,9 +8179,9 @@ class Component extends DCLogic {
       bHasError: !!st.bError,
       bError: st.bError,
       submitLabel: st.bSubmitting ? 'Gönderiliyor…' : 'Devam Et ve Öde',
-      selectedTypeLabel: (this.BOOKING_TYPES.find(t => t.key === st.bType) || {}).label || '',
+      selectedTypeLabel: (this.bookingTypes().find(t => t.key === st.bType) || {}).label || '',
       selectedDateLabel: st.bDate ? new Date(st.bDate + 'T00:00:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }) : '',
-      sessionTypes: this.BOOKING_TYPES.map(t => ({
+      sessionTypes: this.bookingTypes().map(t => ({
         key: t.key, label: t.label, minutes: t.minutes,
         sub: t.minutes + ' dakika' + (t.note ? ' · ' + t.note : ''),
         go: (e) => { if (e && e.preventDefault) e.preventDefault(); if (window.trackEvent) window.trackEvent('booking_start', { session_type: t.key }); this.setState({ bType: t.key, bStep: 2, bDate: '', bTime: '', bSlots: null, bError: '', bCalMonth: 0 }); }
@@ -8208,7 +8224,7 @@ class Component extends DCLogic {
         return cells;
       })(),
       bTimeList: (() => {
-        const type = this.BOOKING_TYPES.find(t => t.key === st.bType);
+        const type = this.bookingTypes().find(t => t.key === st.bType);
         const need = type ? type.cells : 1;
         const occupied = new Set((st.bSlots && st.bSlots.occupied) || []);
         return this.WORK_HOURS.map((h, i) => {

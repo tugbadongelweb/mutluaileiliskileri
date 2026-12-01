@@ -31,6 +31,7 @@ export function priceForSessionType(sessionType) {
     bireysel_paket: process.env.FIYAT_BIREYSEL_PAKET,
     cift: process.env.FIYAT_CIFT,
     cift_paket: process.env.FIYAT_CIFT_PAKET,
+    test: process.env.TEST_BOOKING_KEY ? '1' : undefined,
   };
   const tl = Number(map[sessionType]);
   return Number.isFinite(tl) && tl > 0 ? tl : null;

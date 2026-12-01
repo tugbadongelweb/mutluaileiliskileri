@@ -27,6 +27,8 @@ export const SESSION_TYPES = {
   bireysel_paket: { label: 'Bireysel Danışmanlık — Aylık Paket', minutes: 60, cells: 1 },
   cift: { label: 'Çift Danışmanlığı', minutes: 90, cells: 2 },
   cift_paket: { label: 'Çift Danışmanlığı — Aylık Paket', minutes: 90, cells: 2 },
+  // Geçici ödeme testi: yalnızca TEST_BOOKING_KEY ile kabul edilir (bkz. randevu.js), 1 TL.
+  test: { label: 'Ödeme Testi (1 TL)', minutes: 60, cells: 1 },
 };
 
 /** YYYY-MM-DD biçiminde, tarihin hafta içi olup olmadığını doğrular (Pzt–Cuma). */

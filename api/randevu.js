@@ -56,6 +56,17 @@ export default async function handler(req, res) {
     res.status(400).json({ ok: false, error: 'invalid_session_type' });
     return;
   }
+  // Gizli 1 TL ödeme testi: yalnızca ortam değişkenindeki anahtarla açılır.
+  if (sessionType === 'test') {
+    const key = process.env.TEST_BOOKING_KEY || '';
+    const given = str(body.testKey);
+    const ok = key.length >= 16 && given.length === key.length &&
+      crypto.timingSafeEqual(Buffer.from(given), Buffer.from(key));
+    if (!ok) {
+      res.status(400).json({ ok: false, error: 'invalid_session_type' });
+      return;
+    }
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || !isWeekday(date) || !isWithinBookingWindow(date)) {
     res.status(400).json({ ok: false, error: 'invalid_date' });
     return;
