@@ -109,7 +109,16 @@ export async function createPaytrPaymentUrl({
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
   });
-  const data = await res.json();
+  // PayTR bazı durumlarda (ör. ABD bölgesinden gelen isteklerde) JSON yerine
+  // HTML hata sayfası döner; teşhis için HTTP kodunu ve sayfa başlığını logla.
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    const title = (/<title>([^<]*)<\/title>/i.exec(text) || [])[1] || text.slice(0, 80);
+    throw new Error('PayTR JSON dönmedi (HTTP ' + res.status + '): ' + title.trim());
+  }
   if (data.status !== 'success') {
     throw new Error('PayTR token alınamadı: ' + (data.reason || 'bilinmeyen hata'));
   }
