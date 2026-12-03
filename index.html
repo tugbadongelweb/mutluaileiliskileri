@@ -7957,6 +7957,10 @@ class Component extends DCLogic {
           this.fetchSlots(st.bDate);
           return;
         }
+        if (data.error === 'too_many_requests') {
+          this.setState({ bSubmitting: false, bError: 'Kısa sürede çok fazla deneme yapıldı. Lütfen 10 dakika sonra tekrar deneyin.' });
+          return;
+        }
         throw new Error(data.error || 'unknown');
       }
       if (data.paymentUrl) {
