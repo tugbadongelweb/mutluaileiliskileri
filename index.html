@@ -7705,7 +7705,9 @@ class Component extends DCLogic {
   testBookingKey() {
     if (typeof window === 'undefined') return '';
     try {
-      const k = new URLSearchParams(window.location.search).get('odemetesti');
+      // URLSearchParams '+' karakterini boşluğa çevirir; anahtar bozulmasın diye ham değer okunur.
+      const m = window.location.search.match(/[?&]odemetesti=([^&#]*)/);
+      const k = m ? decodeURIComponent(m[1]).trim() : '';
       if (k) sessionStorage.setItem('odemetesti', k);
       return sessionStorage.getItem('odemetesti') || '';
     } catch (e) { return ''; }

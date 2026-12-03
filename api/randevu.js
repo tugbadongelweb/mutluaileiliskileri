@@ -23,6 +23,16 @@ const PHONE_MAX = 30;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  const origStatus = res.status.bind(res);
+  res.status = (code) => {
+    const r = origStatus(code);
+    const origJson = r.json.bind(r);
+    r.json = (obj) => {
+      if (code >= 400 && obj && obj.error) console.warn('[randevu] reddedildi:', code, obj.error);
+      return origJson(obj);
+    };
+    return r;
+  };
   if (req.method !== 'POST') {
     res.status(405).json({ ok: false, error: 'method_not_allowed' });
     return;
@@ -63,6 +73,7 @@ export default async function handler(req, res) {
     const ok = key.length >= 16 && given.length === key.length &&
       crypto.timingSafeEqual(Buffer.from(given), Buffer.from(key));
     if (!ok) {
+      console.warn('[randevu] test anahtarı eşleşmedi: beklenen uzunluk', key.length, 'gelen uzunluk', given.length);
       res.status(400).json({ ok: false, error: 'invalid_session_type' });
       return;
     }
