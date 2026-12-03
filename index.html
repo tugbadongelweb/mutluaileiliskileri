@@ -7921,6 +7921,14 @@ class Component extends DCLogic {
     }, 60);
   }
 
+  // Sunucu (redis.js) randevu penceresini İstanbul tarihine göre hesaplar; takvim de aynı günü "bugün" saymalı.
+  istanbulToday() {
+    try {
+      const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date()).split('-').map(Number);
+      return new Date(y, m - 1, d);
+    } catch (e) { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }
+  }
+
   async fetchSlots(dateStr) {
     this.setState({ bDate: dateStr, bTime: '', bSlots: null, bLoadingSlots: true, bError: '' });
     if (window.trackEvent) window.trackEvent('booking_date_select', { session_type: this.state.bType });
@@ -7943,6 +7951,7 @@ class Component extends DCLogic {
     if (!st.bOnam) { this.setState({ bError: 'Devam etmek için Bilgilendirilmiş Onam Formu\'nu onaylamanız gerekiyor.' }); return; }
     if (!st.bName || st.bName.trim().length < 2) { this.setState({ bError: 'Lütfen adınızı ve soyadınızı yazın.' }); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.bEmail || '')) { this.setState({ bError: 'Lütfen geçerli bir e-posta adresi yazın.' }); return; }
+    if (st.bPhone && (st.bPhone.length > 30 || !/^[0-9+()-.s]+$/.test(st.bPhone))) { this.setState({ bError: 'Lütfen telefon numaranızı yalnızca rakamlarla yazın (ör. 0532 123 45 67).' }); return; }
     this.setState({ bSubmitting: true, bError: '' });
     try {
       const res = await fetch('/api/randevu', {
@@ -7955,6 +7964,19 @@ class Component extends DCLogic {
         if (data.error === 'slot_taken') {
           this.setState({ bSubmitting: false, bStep: 2, bError: 'Bu saat az önce başka biri tarafından alındı. Lütfen başka bir saat seçin.' });
           this.fetchSlots(st.bDate);
+          return;
+        }
+        const msgs = {
+          invalid_phone: 'Lütfen telefon numaranızı yalnızca rakamlarla yazın (ör. 0532 123 45 67).',
+          invalid_name: 'Lütfen adınızı ve soyadınızı yazın.',
+          invalid_email: 'Lütfen geçerli bir e-posta adresi yazın.',
+          invalid_date: 'Seçtiğiniz tarih artık randevuya açık değil. Lütfen başka bir gün seçin.',
+          calendar_unavailable: 'Takvim şu anda kontrol edilemiyor. Lütfen birkaç dakika sonra tekrar deneyin.',
+          paytr_error: 'Ödeme sayfası şu anda açılamadı. Lütfen birkaç dakika sonra tekrar deneyin veya e-posta üzerinden ulaşın.'
+        };
+        if (msgs[data.error]) {
+          if (window.trackEvent) window.trackEvent('booking_error', { session_type: st.bType, error_code: data.error });
+          this.setState({ bSubmitting: false, bError: msgs[data.error] });
           return;
         }
         if (data.error === 'too_many_requests') {
@@ -8193,7 +8215,7 @@ class Component extends DCLogic {
         go: (e) => { if (e && e.preventDefault) e.preventDefault(); if (window.trackEvent) window.trackEvent('booking_start', { session_type: t.key }); this.setState({ bType: t.key, bStep: 2, bDate: '', bTime: '', bSlots: null, bError: '', bCalMonth: 0 }); }
       })),
       bCalMonthLabel: (() => {
-        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const today = this.istanbulToday();
         const base = new Date(today.getFullYear(), today.getMonth() + st.bCalMonth, 1);
         const label = base.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
         return label.charAt(0).toUpperCase() + label.slice(1);
@@ -8203,7 +8225,7 @@ class Component extends DCLogic {
       bCalPrev: (e) => { if (e && e.preventDefault) e.preventDefault(); if (st.bCalMonth > 0) this.setState({ bCalMonth: st.bCalMonth - 1 }); },
       bCalNext: (e) => { if (e && e.preventDefault) e.preventDefault(); if (st.bCalMonth < 2) this.setState({ bCalMonth: st.bCalMonth + 1 }); },
       bCalCells: (() => {
-        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const today = this.istanbulToday();
         const base = new Date(today.getFullYear(), today.getMonth() + st.bCalMonth, 1);
         const firstWeekday = (base.getDay() + 6) % 7; // Pazartesi=0 ... Pazar=6
         const daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
