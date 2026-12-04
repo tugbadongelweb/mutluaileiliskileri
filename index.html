@@ -2744,8 +2744,9 @@ window.ARTICLE_IMAGES = {"images/yazi-evlilik-sorunlari.jpg":"data:image/jpeg;ba
           </div>
         </sc-if>
         <div style="margin-top:48px; padding-top:32px; border-top:1px solid #EFD5DC">
-          <p style="font:400 17px/1.7 'Hanken Grotesk',sans-serif; color:#6D5E62; margin:0; max-width:52ch">İlişkinizde benzer bir döngüyü tanıdıysanız, bunun nasıl işlediğine birlikte bakabiliriz.</p>
-          <a href="#" onClick="{{ goContact }}" style="display:inline-block; font:600 15px/1 'Hanken Grotesk',sans-serif; color:#FFFFFF; background:#7D112E; padding:17px 30px; border-radius:8px; margin-top:22px" style-hover="background:#4B2330; color:#FFFFFF">Görüşme Planla</a>
+          <sc-if value="{{ art.hasCtaTitle }}" hint-placeholder-val="{{ false }}"><p style="font:400 clamp(21px,2vw,25px)/1.3 'Libre Caslon Text',serif; color:#7D112E; margin:0 0 12px; max-width:30ch; text-wrap:balance">{{ art.ctaTitle }}</p></sc-if>
+          <p style="font:400 17px/1.7 'Hanken Grotesk',sans-serif; color:#6D5E62; margin:0; max-width:52ch">{{ art.ctaTextOut }}</p>
+          <a href="#" onClick="{{ goContact }}" style="display:inline-block; font:600 15px/1 'Hanken Grotesk',sans-serif; color:#FFFFFF; background:#7D112E; padding:17px 30px; border-radius:8px; margin-top:22px" style-hover="background:#4B2330; color:#FFFFFF">{{ art.ctaButtonOut }}</a>
         </div>
       </div>
     </article>
@@ -4101,7 +4102,7 @@ class Component extends DCLogic {
         {"li": "Yemek pişip mutfak tezgahı temizlendiğinde,"},
         {"li": "Ev silinip süpürüldüğünde..."},
         {"p": "Evin diğer üyeleri için tüm bu işler sanki kendiliğinden oluyormuş gibi algılanmaya başlayabilir. Aslında hiçbir iş kendiliğinden olmaz; her düzenin arkasında harcanan zaman, fiziksel yorgunluk ve zihinsel bir takip vardır. Ancak her şeyin aksamadan yürümesi, arkadaki emeği fark edilmez kılar. İşte bu kendiliğinden oluyormuş haline görünmez emek diyoruz."},
-        {"p": "Emeğin görünmez olması ise onu zamanla değersizleştirir ve yükü taşıyan kişiyi yalnızlaştırır. Ev, bir kişinin fedakarlığıyla dönen bir çark değil; paylaşılan sorumluluklarla nefes alan bir ortak yaşam alanıdır."},
+        {"p": ["Emeğin görünmez olması ise onu ", {"a": "zamanla değersizleştirir", "href": "/yazilar/iliskide-ozensizlik-neden-birikir"}, " ve yükü taşıyan kişiyi yalnızlaştırır. Ev, bir kişinin fedakarlığıyla dönen bir çark değil; paylaşılan sorumluluklarla nefes alan bir ortak yaşam alanıdır."]},
         {"h": "Görünmez Emek Nedir?"},
         {"p": "Görünmez emek; evin ve ilişkinin günlük işleyişini sürdüren ama çoğu zaman “iş” olarak görülmeyen fiziksel, zihinsel ve duygusal çabaların toplamıdır."},
         {"p": "Yalnızca yemek yapmak veya temizlik yapmak değildir. Şunlar da görünmez emeğin parçası olabilir:"},
@@ -4782,7 +4783,7 @@ class Component extends DCLogic {
         {"p": "Aynı masada yemek yiyorsunuz, aynı evde yaşıyorsunuz, çocuklarla birlikte ilgileniyor, günün yükünü birlikte sırtlıyorsunuz. Dışarıdan bakan biri her şeyin yolunda olduğunu düşünür. Oysa içinizde, kimseye söyleyemediğiniz bazı sorular dolaşıyor: “Beni gerçekten merak ediyor mu?”, “Benim ne hissettiğimi biliyor mu?”, “Bir sorun yaşadığımda ona gidebilir miyim?”, “Bu evliliği yalnızca ben mi ayakta tutuyorum?” Bu sorular gece başınızı yastığa koyduğunuzda aklınıza daha sık geliyorsa, yaşadığınız şey basit bir “biraz yalnız kalmak istiyorum” hali değildir. Adı konmamış, sessiz bir duygusal yalnızlık olabilir."},
         {"p": "Önce şunu bilmenizi isterim: Bu duyguyu yaşıyor olmanız evliliğinizin bittiği anlamına gelmez. Ama içinizde uzun zamandır duyulmayı bekleyen bir ihtiyaç olduğunu, kalbinizin size bir şey söylemeye çalıştığını gösterir."},
         {"h": "Evlilikte Duygusal Yalnızlık Nedir?"},
-        {"p": "Duygusal yalnızlık, insanın hayatını biriyle paylaştığı halde anlaşılmadığını, görülmediğini, önemsenmediğini ya da zor anında yaslanacak bir omuz bulamadığını hissetmesidir. Yani mesele aradaki metreler değil, iki kalp arasındaki mesafedir."},
+        {"p": ["Duygusal yalnızlık, insanın hayatını biriyle paylaştığı halde anlaşılmadığını, görülmediğini, ", {"a": "önemsenmediğini", "href": "/yazilar/iliskide-ozensizlik-neden-birikir"}, " ya da zor anında yaslanacak bir omuz bulamadığını hissetmesidir. Yani mesele aradaki metreler değil, iki kalp arasındaki mesafedir."]},
         {"p": "Bazen eşiniz bütün gün sizinle aynı evdedir ama siz yine de kendinizi bir başına hissedersiniz. Bazen ise eşiniz günlerce uzaktadır, işten başını kaldıramaz. Ama tek bir mesajı bile size “Buradayım, seninleyim” dedirtir ve kendinizi yalnız hissetmezsiniz."},
         {"q": "Asıl soru “Eşim yanımda mı?” değil, “Birbirimizin kalbine hâlâ ulaşabiliyor muyuz?” sorusudur."},
         {"h": "Evlilikte Yalnız Hissettiğinizi Gösteren 7 İşaret"},
@@ -7819,6 +7820,110 @@ class Component extends DCLogic {
         {"q":"Evlendikten sonra anne babaya sınır koymak doğru mu?","a":["Evet. Evlilikten sonra ortak bütçe, zaman, mahremiyet ve kararlar eşlerin birlikte yönettiği alanlara dönüşür. Anne babayla yakın ilişki sürerken çekirdek ailenin sınırları da korunabilir."]},
         {"q":"Ailemin kırıcı davranışlarına sessiz kalmak saygı mıdır?","a":["Her zaman değil. Saygılı olmak ile incitici davranışı kabul etmek farklı şeylerdir. Kısa ve net bir sınır koymak, ilişkiyi tamamen kesmeden davranışın kabul edilmediğini gösterebilir."]},
         {"q":"Anne babaya karşı suçluluk için aile danışmanlığı alınabilir mi?","a":["Evet. Aileye hayır demek yoğun suçluluk yaratıyor, bu durum evliliğinizi veya kişisel kararlarınızı etkiliyor ya da sınırlar sürekli ihlal ediliyorsa aile veya çift danışmanlığında bu örüntüler ele alınabilir."]}
+      ] },
+    { slug: "iliskide-ozensizlik-neden-birikir", cat: "Evlilik", title: "Nasıl Olsa Beni Seviyor: İlişkide Özensizlik Neden Birikir?",
+      seoTitle: "İlişkide Özensizlik Neden Birikir? | Tuğba Döngel",
+      metaDesc: "İlişkide küçük özensizlikler nasıl birikir? “Nasıl olsa beni seviyor” rahatlığının, para, eşya, başkalarının onayı ve ertelenen ihtiyaçlar üzerinden ilişkiye etkilerini keşfedin.",
+      excerpt: "İlişkiler her zaman büyük kırgınlıklarla yıpranmaz. Bazen ertelenen ihtiyaçlar, küçük hoyratlıklar ve başkalarına gösterilen nezaketin evde unutulması, zamanla değer görme duygusunu zedeler.",
+      noLead: true,
+      date: "2026-12-04",
+      image: "/images/iliskide-ozensizlik-neden-birikir.webp",
+      imageAlt: "Akşam yemeği masasında telefonuna bakan eşinin yanında kırgın ve düşünceli oturan bir kadın",
+      ctaTitle: "İlişkinizde Biriken Kırgınlıkları Birlikte Konuşabilirsiniz",
+      ctaText: "İlişkinizde sürekli ikinci planda kaldığınızı hissediyorsanız veya küçük kırgınlıklar zamanla aranızdaki yakınlığı azaltıyorsa, aile danışmanlığı sürecinde bu döngüleri birlikte ele alabilirsiniz.",
+      ctaButton: "Randevu Oluştur",
+      body: [
+        {"p":"Akşam yemeğinde eşiniz gününü anlatıyor. İş yerinde müdürüyle yaşadığı bir tartışmayı, ne kadar kırıldığını anlatırken sesi titriyor. O sırada telefonunuz çalıyor. Arayan eski bir arkadaşınız. Hemen açıyorsunuz, sesiniz bir anda neşeleniyor, yirmi dakika boyunca gülerek konuşuyorsunuz. Telefonu kapattığınızda eşiniz tabağını çoktan kaldırmış, mutfakta bulaşığı yıkıyor. “Ne anlatıyordun?” diye soruyorsunuz. “Boş ver.” diyor."},
+        {"p":"Bu sahnede büyük bir kavga yok. Bağıran, kapı çarpan kimse yok. Ama eşinizin içine küçük bir cümle daha yerleşiyor:"},
+        {"q":"“Ben bekleyebilirim.”"},
+        {"h":"Küçük Anlarda Verilen Büyük Mesaj"},
+        {"p":"Seanslarımda en sık karşılaştığım kırgınlıklardan biri bu. Çiftlerin çoğu bana büyük bir ihanet anlatmıyor. Yıllar boyunca tekrar eden küçük anları anlatıyorlar."},
+        {"p":"Eşinizin elinden düşen vazo kırıldığında, onun eline bir şey olup olmadığını sormadan önce “O vazoyu annem almıştı!” diye bağırdığınız bir an. Kayınvalidenizin pazar günü yemeğe çağırdığı ama eşinizin çok yorgun olduğunu söylediği halde “Annem alınır.” diye onu yine de götürdüğünüz bir hafta sonu. İş yerinde müdürünüze gösterdiğiniz sabrı eşinizin bir sorusuna gösteremediğiniz bir akşam. Eşinizin aylardır istediği bir şey için “Gereksiz masraf.” dediğiniz, ama aynı ay kendi hobiniz için hiç düşünmeden para harcadığınız bir gün."},
+        {"p":"Tek tek bakıldığında bunların hiçbiri bir ilişkiyi bitirecek kadar büyük görünmüyor. Ama hepsi aynı cümleyi fısıldıyor:"},
+        {"q":"“Sen en sona kalabilirsin.”"},
+        {"p":"Eşiniz de bir gün kendine şu soruyu sormaya başlıyor:"},
+        {"q":"“Ben onun hayatında gerçekten ne kadar önemliyim?”"},
+        {"p":"Hayatın içinde iş de önemli, para da, aileler de, arkadaşlar da. Kimse eşinizin her şeyin ve herkesin önünde olmasını beklemiyor. Canı yakan şey, bütün bunların arasında eşinizin her seferinde en kolay ertelenen, en kolay vazgeçilen kişi haline gelmesi."},
+        {"h":"En Çok Sevdiğimize Neden Daha Az Özen Gösteriyoruz?"},
+        {"p":"İnsan en güvende hissettiği yerde gevşer. İş arkadaşınıza bir mesaj yazarken kelimelerinizi tartarsınız, yanlış anlaşılmasın diye cümlenizi iki kez okursunuz. Bir arkadaşınızın doğum gününü unutmamak için takvime not alırsınız. Toplantıya gecikmemek için alarm kurarsınız. Eşinize karşı ise içinizden şu geçer:"},
+        {"q":"“O beni bilir.”"},
+        {"p":"Eşinizin yanında rahat olabilmek çok kıymetli. Kimse kendi evinde sürekli tetikte yaşamak istemez. Ama rahatlık ile özensizlik arasında ince bir çizgi var. Eşinizin sizi sevdiğinden emin olmanız, onun kırılmayacağı anlamına gelmiyor. Sizi kolay kolay bırakmayacağını bilmeniz de onu istediğiniz kadar ihmal edebileceğiniz anlamına gelmiyor."},
+        {"h":"“Nasıl Olsa Beni Seviyor” Düşüncesinin Gizli Hesabı"},
+        {"p":"Bazı evliliklerde fark edilmeden bir kredi sistemi kurulur. İçinizden şöyle cümleler geçer: “Beni çok seviyor.” “Beni bırakmaz.” “Biraz kızar, sonra geçer.” Bir süre sonra bu güven sessizce başka bir şeye dönüşür:"},
+        {"q":"“Ne yaparsam yapayım, bu ilişki devam eder.”"},
+        {"p":"Eşiniz sizi gerçekten çok seviyor olabilir. Yıllarca pek çok şeyi hoş görmüş, ilişkiniz için mücadele etmiş olabilir. Ama her kırgınlık o krediden küçük bir parça eksiltir. Ve hiçbir kredi sonsuza kadar sürmez."},
+        {"p":["Seanslarımda sık duyduğum bir cümle var: “Bir anda değişti.” Oysa eşiniz çoğu zaman bir anda değişmiyor. Yıllardır biriken şey artık taşınamayacak kadar ağırlaşıyor. Kendi sözünün önemsenmediğini, başkalarının hep kendisinden önce geldiğini, kırıldığında “Çok büyütüyorsun.” diye geçiştirildiğini, ",{"a":"emeğinin görülmediğini","href":"/yazilar/evlilikte-gorunmez-emek-nedir"}," defalarca yaşayan biri, bir gün bütün bu anları tek bir cümleye bağlar:"]},
+        {"q":"“Ben bu ilişkide değerli hissetmiyorum.”"},
+        {"p":"O cümle yerine oturduğunda, ilişki çok daha derinden yorulmaya başlar."},
+        {"h":"Para Aranıza Üçüncü Bir Kişi Gibi Girdiğinde"},
+        {"p":"Para önemli, maddi güvenlik bir ailenin huzurunu doğrudan etkiler. Ama bazen para bir araç olmaktan çıkıp aranıza oturan üçüncü bir kişiye dönüşür."},
+        {"p":["Yeni aldığınız arabanın kapısını çizdi diye eşinize günlerce surat asarsınız. Küçük bir maddi kayıp yüzünden ",{"a":"haftalarca aynı tartışmayı yaparsınız","href":"/yazilar/esler-arasinda-para-tartismalari-nasil-yonetilir"},". Eşinizin gerçekten ihtiyaç duyduğu bir şeyi küçümsersiniz. Sonra bir gün fark edersiniz ki, eşyanın değerini korurken ilişkinizin değerinden harcamışsınız."]},
+        {"q":"Bu para, bu eşya hayatımızı kolaylaştırmak için mi var, yoksa ilişkimizi yönetmeye mi başladı?"},
+        {"h":"Dışarıdaki Nezaketi Eve Getirmek"},
+        {"p":"Eşinizi en çok yaralayan şeylerden biri, sizin dışarıda nasıl biri olduğunuzu görmesi olabilir. Komşuya karşı güler yüzlüsünüz, arkadaşlarınıza karşı sabırlısınız, iş yerinde kelimelerinize özen gösteriyorsunuz, kimseyi kırmamak için kendinizi tutuyorsunuz."},
+        {"p":"Sonra eve geliyorsunuz. Eşiniz bir şey anlatmaya başladığında “Şimdi bununla uğraşamam.” diyorsunuz. Size ihtiyaç duyduğunda “Sonra konuşuruz.” diye erteliyorsunuz. Kırıldığında “Yine mi başladın?” diyorsunuz."},
+        {"p":"Eşiniz o an sadece söylenen söze kırılmıyor. Başkalarına bu kadar kolay gösterilen özenin kendisine gösterilmemesine kırılıyor. Ve kendine şunu soruyor:"},
+        {"q":"“Ben senin en yakın insanınım. Neden en az özeni ben görüyorum?”"},
+        {"h":"Başkalarının Onayı Eşinizin Önüne Geçtiğinde"},
+        {"p":"Bazılarımız için iyi evlat, iyi arkadaş, iyi çalışan olmak ve kimseyi kırmamak çok güçlü bir ihtiyaçtır. Ama bu ihtiyacın bedelini çoğu zaman en yakınımızdaki insan öder."},
+        {"p":[{"a":"Anneniz alınmasın diye eşinizin koyduğu sınırı görmezden gelirsiniz","href":"/yazilar/esim-ailesinin-yaninda-beni-savunmuyor"},". Bir arkadaşınız sizi yanlış anlamasın diye saatlerce mesajlaşır, açıklama yaparsınız. Eşiniz aynı akşam kırgınlığını anlatmak istediğinde ise yorgun olduğunuzu söylersiniz. Kardeşiniz borç istediğinde eşinize danışmadan verirsiniz, çünkü kardeşinizi kırmaktan, eşinizi kırmaktan daha çok korkarsınız."]},
+        {"h":"Çocukluktan Kalan Bir Beklenti"},
+        {"p":"Küçükken dünyanın bizim etrafımızda döndüğünü hissetmemiz çok doğal. Çocuk ihtiyaç duyar, bekler, ister ve büyüklerin ona göre davranmasını bekler."},
+        {"p":"Evlilik ise iki yetişkinin ilişkisi. Karşınızda sizin ihtiyaçlarınızı karşılamak için var olan biri yok. Kendi ihtiyaçları, sınırları, kırgınlıkları ve hayatı olan başka bir insan var. Bazen farkında olmadan içimizde çocukluktan kalan bir beklenti taşırız: “Beni anlamalı.” “Bana katlanmalı.” “Benim ihtiyacım önce gelmeli.” “Küsse de sonunda yine döner.”"},
+        {"p":"Bunu fark etmek kimseyi bencil yapmaz. Sadece sizi seven insanın da bir sınırı olduğunu görmenizi sağlar."},
+        {"h":"“Ben Böyleyim” Cümlesinin Ardında Kalanlar"},
+        {"p":"Kırıcı bir davranış konuşulmaya başladığında bazen konuşma tek bir cümleyle kapanır:"},
+        {"q":"“Ben böyleyim.”"},
+        {"p":"Hepimizin karakteri, alışkanlıkları ve zorlandığı yanları var. Ama biriyle hayatınızı paylaştığınızda, davranışlarınızın onun üzerindeki etkisi de sizin sorumluluğunuza giriyor. “Ben böyleyim.” dediğinizde eşiniz çoğu zaman şunu duyuyor:"},
+        {"q":"“Senin ne hissettiğin beni ilgilendirmiyor.”"},
+        {"p":"Olgun bir ilişkide şu cümle kurulabilir:"},
+        {"q":"“Ben böyle davranmaya alışmışım. Ama sana zarar veriyorsa, bunun üzerine düşünebilirim.”"},
+        {"h":"Sessizlik Her Zaman Huzur Anlamına Gelmiyor"},
+        {"p":"Özensizlik biriktiğinde ilişkide gürültü azalır. Bu yüzden çoğu zaman fark edilmez."},
+        {"p":"Eşiniz eskiden kırıldığında söylerdi, şimdi söylemiyor. Eskiden tartışırdı, şimdi sadece “Boş ver.” diyor. Eskiden gününü anlatırdı, şimdi akşamları telefonuna bakıyor. Eskiden önem verdiği şeylere artık tepki bile vermiyor. Bir ara “Başkalarına gösterdiğin özeni bana göstermiyorsun.” demişti, sonra onu da söylemeyi bıraktı. Ağzından sık sık “Nasıl olsa değişmeyecek.” cümlesi çıkıyor."},
+        {"q":"Bu sessizliği huzur sanmak çok kolay. Oysa bazen eşiniz kavga etmiyor, çünkü artık anlatmaktan vazgeçmiş."},
+        {"h":"Son Damla Neden Bu Kadar Küçük Görünür?"},
+        {"p":"Bir gün eşiniz çok küçük bir şeye beklenmedik bir tepki verir. Belki sadece mesajına geç cevap vermişsinizdir. Belki bir kere daha “Sonra konuşuruz.” demişsinizdir. Siz şaşırırsınız:"},
+        {"q":"“Bu kadar küçük bir şey için mi?”"},
+        {"p":"O küçük olayın arkasında yüzlerce eski an vardır. Bardak o son damla yüzünden taşmaz, zaten uzun zamandır doludur. O yüzden “Neden bu kadar büyüttü?” diye sormadan önce şunu sormak gerekir:"},
+        {"q":"“Bu küçük an, onun için daha önce yaşadığı hangi anların devamıydı?”"},
+        {"h":"“Beni Çok Seviyor, Gitmez” Diyorsanız"},
+        {"p":"Kendinize şu soruyu sormanızı isterim:"},
+        {"q":"Onun gitmeyeceğinden emin olduğum için mi daha az özen gösteriyorum?"},
+        {"p":["Bir ilişkinin devam etmesi, o ilişkinin iyi olduğunu göstermez. İnsanlar yıllarca kırgın bir evlilikte kalabilir. ",{"a":"Sevgi sürerken yakınlık azalabilir","href":"/yazilar/iliskide-yakinligi-yeniden-kurmak"},", kimse ayrılmayı düşünmeden içten içe geri çekilebilir. Seanslarımda bunu çok sık görüyorum: Aynı evde yaşayan, birbirini hala seven ama artık birbirine dokunamayan iki insan."]},
+        {"p":"İlişkinizin gücünü “Hala gitmedi.” diye ölçmeyin. Şunu sorun:"},
+        {"q":"“Yanımda hala güvende, değerli ve görülmüş hissediyor mu?”"},
+        {"h":"Özen Küçük Şeylerde Saklı"},
+        {"p":"Özen göstermek büyük jestler gerektirmez. Eşinizin geçen hafta bahsettiği doktor randevusunu hatırlayıp “Nasıl geçti?” diye sormanız ona “Seni dinledim.” der. Misafirlerin yanında onun hassas olduğu bir konuyu şakaya vurmamanız, onurunu korur. Bir karar verirken “Ben karar verdim.” yerine “Bu ikimizi de etkiliyor, sen ne düşünüyorsun?” demeniz, onu hayatınızın ortağı olarak gördüğünüzü gösterir."},
+        {"p":"Kırıldığında hemen “Ama benim niyetim o değildi.” diye kendinizi savunmadan önce, “Bunun seni kırdığını görüyorum.” diyebilmeniz ona yalnız olmadığını hissettirir. Dışarıda gösterdiğiniz nezaketi kapıdan içeri girerken bırakmamanız da her gün yeniden “Sen benim için önemlisin.” demenin en sade yolu."},
+        {"q":"Eş olmak, nezaketin bittiği yer olmamalı. En çok emek verdiğiniz yer olmalı."},
+        {"h":"Durup Kendinize Bakmak İçin"},
+        {"p":"Bu yazıyı okurken belki kendinizi gördünüz, belki eşinizi. Birkaç dakikanızı ayırıp kendinize sorun:"},
+        {"li":"Eşimin beni sevdiğini bilmek beni daha mı özensiz yapıyor?"},
+        {"li":"Dışarıdaki insanlara gösterdiğim sabrı ona da gösteriyor muyum?"},
+        {"li":"Bir eşya ya da para yüzünden onun duygusunu küçümsediğim oluyor mu?"},
+        {"li":"Başkalarını kırmaktan, onu kırmaktan daha mı çok korkuyorum?"},
+        {"li":"Özür dilediğimde davranışımı gerçekten değiştiriyor muyum?"},
+        {"li":"Bugün ona daha özenli davranmak için değiştirebileceğim tek bir küçük şey ne?"},
+        {"h":"Ne Zaman Destek Almalı?"},
+        {"p":"Biriniz sürekli ikinci planda kaldığını hissediyorsa, para ya da başkalarının fikirleri evinizde sık sık kavga çıkarıyorsa yardım almanın zamanı gelmiş olabilir. Aynı davranış için defalarca özür dilenip hiçbir şey değişmiyorsa, biriniz “Nasıl olsa beni bırakmaz.” rahatlığıyla yaşarken diğeriniz artık bir şey istemekten bile vazgeçtiyse, sevgi sürdüğü halde saygı ve yakınlık azalmaya başladıysa, bu döngüyü tek başınıza kırmak çok zor."},
+        {"p":"Danışmanlıkta kimin daha özensiz olduğuna karar vermiyoruz. İlişkinizde hangi davranışın karşı tarafa hangi mesajı verdiğini birlikte görüyoruz. İkinizin de “Ben bu ilişkide eşime nasıl bir deneyim yaşatıyorum?” sorusuna bakabileceği güvenli bir alan açıyoruz."},
+        {"q":"Çünkü çoğu zaman kimsenin niyeti kötü olmuyor. Ama iyi niyet, her gün aynı yerden yaralayan bir davranışın izini tek başına silmiyor."},
+        {"h":"Her Gün Yeniden Seçilmeye Değer Biri"},
+        {"p":"Sevildiğinizi bilmek çok güzel. Birinin sizi kolay kolay bırakmayacağını bilmek güven verir. Ama o güven, “Nasıl olsa burada.” diyerek özensiz davranmanız için verilmiş bir izin olarak görülmemeli."},
+        {"p":"Küçük görünen hoyratlıklar tekrarlandıkça eşinizin içindeki “Burada değerliyim.” duygusu biraz daha azalır. İlişkiyi koruyan şey çoğu zaman büyük bir jest olmaz. Çok daha basit bir karar olur: Eşinizi her gün yanınızda kalacak biri gibi görmek yerine, her gün yeniden özen göstermeye değer biri gibi görmek."},
+        {"note":["Bu satırlarda kendi evinizi, kendi sofranızı, kendi sessizliklerinizi gördüyseniz, aranızda biriken kırgınlıkları birlikte konuşmanın zamanı gelmiş olabilir. İlişkinizde özeni, değer görmeyi ve yakınlığı yeniden kurmak için Tuğba Döngel ile bir ",{"a":"görüşme planlayabilirsiniz","href":"/iletisim"},"."]},
+        {"q":"Bazen bir ilişkiyi kurtaran şey, o ilk küçük adımı atmaya karar vermektir."},
+        {"h":"Sık Sorulan Sorular","faqHeading":true}
+      ],
+      faq: [
+        {"q":"İlişkide özensizlik ne demektir?","a":["İlişkide özensizlik, partnerin duygularının ve ihtiyaçlarının tekrar tekrar ertelenmesi; dışarıdaki insanlara, paraya, eşyaya veya başka sorumluluklara gösterilen özenin yakın ilişkide yeterince gösterilmemesiyle ortaya çıkabilir."]},
+        {"q":"“Nasıl olsa beni seviyor” düşüncesi ilişkiyi nasıl etkiler?","a":["Bu düşünce zamanla sevgi ve bağlılığın sınırsız bir kredi gibi görülmesine yol açabilir. Küçük kırgınlıklar tekrarlandığında partner kendisini sürekli ikinci planda ve değersiz hissedebilir."]},
+        {"q":"Para ve eşya neden ilişkide sorun olabilir?","a":["Para ve eşya önemli olabilir. Sorun, maddi değeri korumak uğruna partnerin duygusunun veya ilişkinin huzurunun tekrar tekrar gözden çıkarılmasıdır."]},
+        {"q":"Eşim başkalarına daha nazik ama bana daha özensiz davranıyor, neden?","a":["İnsan en güvende hissettiği yerde daha rahat davranabilir. Ancak rahatlık, partnerin hassasiyetlerini önemsememek veya dışarıya gösterilen nezaketi evde bırakmak anlamına gelmemelidir."]},
+        {"q":"İlişkide özensizlik biriktiğinde hangi işaretler görülebilir?","a":["Partnerin artık kırgınlığını söylememesi, “Boş ver.” demesi, daha az paylaşım yapması, “Nasıl olsa değişmeyecek.” diye düşünmesi veya tartışmaktan vazgeçmesi biriken kırgınlığın işaretlerinden bazıları olabilir."]},
+        {"q":"“Ben böyleyim” demek davranışı açıklamak için yeterli mi?","a":["Alışkanlıklar davranışı açıklayabilir; ancak davranış partneri tekrar tekrar yaralıyorsa etkisini de gözden geçirmek gerekir. İlişkide sorumluluk, yalnızca niyeti değil davranışın karşı tarafta bıraktığı izi de fark etmeyi içerir."]},
+        {"q":"İlişkide özensizlik için çift danışmanlığı alınabilir mi?","a":["Evet. Aynı kırgınlıklar tekrar ediyor, bir taraf sürekli ikinci planda kaldığını hissediyor veya sevgi devam etmesine rağmen saygı ve yakınlık azalıyor ise çift veya aile danışmanlığında bu döngüler birlikte ele alınabilir."]}
       ] }
   ];
 
@@ -7992,7 +8097,7 @@ class Component extends DCLogic {
     if (typeof document === 'undefined') return;
     let el = document.getElementById('ld-article');
     let faqEl = document.getElementById('ld-article-faq');
-    if (st.page !== 'article') { if (el) el.textContent = ''; if (faqEl) faqEl.textContent = ''; return; }
+    if (st.page !== 'article') { if (el) el.textContent = ''; if (faqEl) faqEl.textContent = ''; const bc = document.getElementById('ld-article-breadcrumb'); if (bc) bc.textContent = ''; return; }
     const a = this.ARTICLES[st.art] || this.ARTICLES[0];
     if (!el) {
       el = document.createElement('script');
@@ -8014,6 +8119,22 @@ class Component extends DCLogic {
       inLanguage: 'tr',
       author: { '@type': 'Person', name: 'Tuğba Döngel', jobTitle: 'Aile Danışmanı' },
       publisher: { '@type': 'Organization', name: 'Tuğba Döngel — Aile Danışmanlığı' }
+    });
+    let bcEl = document.getElementById('ld-article-breadcrumb');
+    if (!bcEl) {
+      bcEl = document.createElement('script');
+      bcEl.type = 'application/ld+json';
+      bcEl.id = 'ld-article-breadcrumb';
+      document.head.appendChild(bcEl);
+    }
+    bcEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: this.SITE.baseUrl + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Yazılar', item: this.SITE.baseUrl + '/yazilar' },
+        { '@type': 'ListItem', position: 3, name: a.title, item: url }
+      ]
     });
     if (!a.faq || !a.faq.length) { if (faqEl) faqEl.textContent = ''; return; }
     if (!faqEl) {
@@ -8214,6 +8335,9 @@ class Component extends DCLogic {
       body: bodyItems(a0.body),
       showLead: !a0.noLead,
       hasFaq: !!(a0.faq && a0.faq.length),
+      hasCtaTitle: !!a0.ctaTitle,
+      ctaTextOut: a0.ctaText || 'İlişkinizde benzer bir döngüyü tanıdıysanız, bunun nasıl işlediğine birlikte bakabiliriz.',
+      ctaButtonOut: a0.ctaButton || 'Görüşme Planla',
       faqItems: (a0.faq || []).map((f) => ({ q: f.q, answer: faqAnswer(f.a) })),
       coverHome: cover(a, '4/3'),
       coverGrid: cover(a, '3/2', { border: '1px solid #E9D7DB', borderRadius: '8px' }),
